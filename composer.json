@@ -1,0 +1,27 @@
+{
+  "name": "variotry/laravel-inertia-response-factory",
+  "description": "**",
+  "type": "library",
+  "license": "MIT",
+  "autoload": {
+    "psr-4": {
+      "Variotry\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Variotry\\InertiaResponseFactoryServiceProvider"
+      ]
+    }
+  },
+  "require": {
+    "php": "^8.2",
+    "illuminate/support": "^11.0|^12.0",
+    "inertiajs/inertia-laravel": "^2.0"
+  },
+  "require-dev": {
+    "laravel/framework": "^11.0|^12.0",
+    "ext-xdebug": "*"
+  }
+}
