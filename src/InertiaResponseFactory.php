@@ -11,18 +11,19 @@ class InertiaResponseFactory extends ResponseFactory
     /**
      * Create an Inertia response.
      *
-     * @param  array<array-key, mixed>|\Illuminate\Contracts\Support\Arrayable<array-key, mixed>|ProvidesInertiaProperties  $props
+     * @param array<array-key, mixed>|\Illuminate\Contracts\Support\Arrayable<array-key, mixed>|ProvidesInertiaProperties $props
      */
-    public function render(string $component, $props = []): Response
+    public function render( string $component, $props = [] ): Response
     {
-        if ( config('vt-inertia-response-factory.enable_hash') == true )
+        $enableHash = !( \Vite::isRunningHot() && config( 'vt-inertia-response-factory.disable_hash_on_vite_dev' ) );
+        if ( $enableHash && config( 'vt-inertia-response-factory.enable_hash' ) == true )
         {
             $component = substr(
                 hash( 'sha256', $component, false ),
                 0,
-                config('vt-inertia-response-factory.hash_length')
+                config( 'vt-inertia-response-factory.hash_length' )
             );
         }
-        return parent::render($component, $props );
+        return parent::render( $component, $props );
     }
 }
