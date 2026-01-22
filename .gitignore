@@ -11,3 +11,6 @@ Thumbs.db
 composer.lock
 
 .env
+
+# js/ts
+node_modules
