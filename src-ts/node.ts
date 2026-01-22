@@ -13,6 +13,13 @@ function genHash( src: string, length: number ): string
         .slice( 0, length );
 }
 
+/**
+ * import.meta.glob で「'PrefixDir/＊＊/＊.ext'」 のような
+ * PrefixDir部分を展開されたファイル群から取得する。
+ * ただ、正確なPrefixDirの取得には、該当ディレクトリ（PrefixDir以下）に
+ * 2エントリ以上のファイルが必要になる（運用仕様とする必要がある）
+ * NG例：PrefixDir 直下に 1ファイル(+空のディレクトリ) or 1ディレクトリしかない場合は NGとなる。
+ */
 function getPrefix( matches: RegExpMatchArray | null ): string
 {
     if ( matches == null || matches.length == 0 )
