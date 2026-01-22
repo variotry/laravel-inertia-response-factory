@@ -108,7 +108,7 @@ export type TReplaceOptions = {
     enable_hash: boolean
 }
 
-export default function node( targetFiles: string[], options?: Partial<TReplaceOptions> )
+export default function replaceGlobKeyWithHash( targetFiles: string[], options?: Partial<TReplaceOptions> )
 {
     console.log( 'options', options );
     const defaultOptions: TReplaceOptions = {

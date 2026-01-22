@@ -7,7 +7,7 @@ type TReplaceOptions = {
     hash_length: number;
     enable_hash: boolean;
 };
-declare function node(targetFiles: string[], options?: Partial<TReplaceOptions>): {
+declare function replaceGlobKeyWithHash(targetFiles: string[], options?: Partial<TReplaceOptions>): {
     name: string;
     renderChunk(code: string, chunk: RenderedChunk): {
         code: string;
@@ -15,4 +15,4 @@ declare function node(targetFiles: string[], options?: Partial<TReplaceOptions>)
     };
 };
 
-export { type TReplaceOptions, node as default };
+export { type TReplaceOptions, replaceGlobKeyWithHash as default };
