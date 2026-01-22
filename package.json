@@ -10,12 +10,12 @@
   "types": "dist-js/**.d.ts",
   "exports": {
     "./node": {
-      "import": "./dist_js/node.js",
-      "require": "./dist_js/node.cjs"
+      "import": "./dist-js/node.js",
+      "require": "./dist-js/node.cjs"
     }
   },
   "files": [
-    "dist_js",
+    "dist-js",
     "LICENSE",
     "README.md"
   ],
