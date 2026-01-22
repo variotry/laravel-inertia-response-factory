@@ -117,7 +117,6 @@ export type TReplaceOptions = {
 
 export default function replaceGlobKeyWithHash( targetFiles: string[], options?: Partial<TReplaceOptions> )
 {
-    console.log( 'options', options );
     const defaultOptions: TReplaceOptions = {
         replaceFn: hashGlobKey,
         hash_length: defaultHashLength,
@@ -128,7 +127,6 @@ export default function replaceGlobKeyWithHash( targetFiles: string[], options?:
         ...shake( options )
     };
 
-    console.log( 'options', hash_length );
     return {
         name: 'vt-replace-glob-key-with-hash',
         renderChunk( code: string, chunk: RenderedChunk )
